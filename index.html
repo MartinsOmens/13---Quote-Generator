@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="quote-box">
+      <h2>Quote of the day</h2>
+      <blockquote id="quote">Loading...</blockquote>
+      <span id="author">Loading...</span>
+
+      <div class="quote-buttons">
+
+        <button onclick="getQuote(quoteApiUrl, myApiKey)">New Quote</button>
+        <button>
+          <img src="./twitter-png.png" alt="" />
+          Tweet
+        </button>
+        
+      </div>
+    </div>
+
+    <script>
+      const quote = document.getElementById("quote");
+      const author = document.getElementById("author");
+
+      async function getQuote(apiUrl, apiKey) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: { "X-API-Key": apiKey },
+          });
+
+          if(!response.ok){
+            throw new Error(`HTTP error! status: ${response.status}`);
+            
+          }
+
+          const data = await response.json();
+          const quoteResult = data[0].quote;
+          const authorResult = data[0].author;
+          console.log(`${quoteResult} --- ${authorResult}`)
+
+          quote.innerHTML = quoteResult;
+          author.innerHTML = authorResult;
+
+        } 
+        
+        catch (error) {
+          console.log("Error fetching quote", error);
+        }
+
+      }
+
+      const quoteApiUrl = "https://api.api-ninjas.com/v1/quotes";
+      const myApiKey = "MpilRvMmCQ+oHnihMRG/Lg==Lfohx153EPpoPfAP";
+
+      getQuote(quoteApiUrl, myApiKey);
+
+    </script>
+  </body>
+</html>

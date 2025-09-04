@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testing api</title>
+  </head>
+  <body>
+    <h1 id="testApi">Display Quotes from Quotes API</h1>
+
+    <script>
+      async function fetchQuote(apiUrl, apiKey) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: { "X-API-Key": apiKey },
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const data = await response.json();
+          const randomquote = data[0].quote;
+          const author = data[0].author;
+          console.log(`${randomquote} - ${author}`);
+        } 
+        catch (error) {
+          console.error("Error fetching quote:", error);
+          return null;
+        }
+      }
+
+      // Usage example:
+
+      const quoteApiUrl = "https://api.api-ninjas.com/v1/quotes";
+      const myApiKey = "MpilRvMmCQ+oHnihMRG/Lg==Lfohx153EPpoPfAP";
+
+      fetchQuote(quoteApiUrl, myApiKey);
+
+      //   fetchQuote(quoteApiUrl, myApiKey).then((quoteData) => {
+
+      //     if (quoteData) {
+      //       console.log("Fetched Quote:", quoteData);
+      //     }
+
+      //   });
+    </script>
+  </body>
+</html>
